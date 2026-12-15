@@ -1,5 +1,5 @@
 baseURL = 'https://food.skisocks.dev/'
-languageCode = 'en-GB'
+locale = 'en-GB'
 title = "Skisocks Recipe Database"
 enableGitInfo = true
 
