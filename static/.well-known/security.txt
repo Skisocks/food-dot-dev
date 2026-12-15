@@ -1,0 +1,4 @@
+Contact: mailto:security@skeo.ch
+Expires: 2027-11-15T00:00:00Z
+Preferred-Languages: en
+Canonical: https://food.skisocks.dev/.well-known/security.txt
