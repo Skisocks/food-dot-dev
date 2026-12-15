@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skisocks Recipe Database</title>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.write('<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="' + (q.get('d') || 'a') + '.css">');
+  if (q.has('dark')) document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="logo">Skisocks <span>Recipes</span></a>
+    <nav class="nav"><a href="#" class="active">Home</a><a href="#">Recipes</a><a href="#">Categories</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">A personal cookbook</p>
+      <h1 class="hero-title">Skisocks Recipe Database</h1>
+      <p class="lede">A personal collection of favourite recipes: tried, tested and written down so they come out the same every time.</p>
+      <a href="#" class="button">Browse recipes</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2 class="section-title">Recent recipes</h2><a href="#" class="more">All recipes →</a></div>
+    <div class="cards">
+      <a href="#" class="card"><span class="card-n">01</span><span class="card-cat">Dinner</span><h3 class="card-title">Chilli Con Carne</h3><p class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>15 min<span class="dot">·</span>Medium</p></a>
+      <a href="#" class="card"><span class="card-n">02</span><span class="card-cat">Side</span><h3 class="card-title">Guacamole</h3><p class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>10 min<span class="dot">·</span>Easy</p></a>
+      <a href="#" class="card"><span class="card-n">03</span><span class="card-cat">Sauce</span><h3 class="card-title">Peppercorn Sauce</h3><p class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>10 min<span class="dot">·</span>Easy</p></a>
+      <a href="#" class="card"><span class="card-n">04</span><span class="card-cat">Lunch</span><h3 class="card-title">Roast Vegetables</h3><p class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>15 min<span class="dot">·</span>Easy</p></a>
+      <a href="#" class="card"><span class="card-n">05</span><span class="card-cat">Dip</span><h3 class="card-title">Salsa Verde</h3><p class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>15 min<span class="dot">·</span>Easy</p></a>
+      <a href="#" class="card"><span class="card-n">06</span><span class="card-cat">Dinner</span><h3 class="card-title">Sous Vide Steak</h3><p class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg>3 hours<span class="dot">·</span>Medium</p></a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2 class="section-title">Browse by category</h2></div>
+    <div class="cats">
+      <a href="#" class="cat">Dinner <span>3</span></a><a href="#" class="cat">Lunch <span>1</span></a><a href="#" class="cat">Side <span>1</span></a><a href="#" class="cat">Sauce <span>1</span></a><a href="#" class="cat">Dip <span>1</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Skisocks</span><a href="#">Source on GitHub</a></div></footer>
+</body>
+</html>

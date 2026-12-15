@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #d9d6d0; font: 600 15px/1.3 sans-serif; color: #333; padding: 28px; width: 1488px; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  .row { display: flex; gap: 24px; margin-bottom: 28px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 8px; }
+  .frame { overflow: hidden; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.18); background: #fff; }
+  .desk { width: 704px; height: 836px; }
+  .desk iframe { width: 1280px; height: 1520px; transform: scale(.55); transform-origin: 0 0; border: 0; }
+  .phone { width: 342px; height: 741px; border-radius: 26px; }
+  .phone iframe { width: 390px; height: 844px; transform: scale(.877); transform-origin: 0 0; border: 0; }
+</style></head>
+<body>
+<script>
+  const d = new URLSearchParams(location.search).get('d') || 'a';
+  const names = { a: 'A: Warm editorial', b: 'B: Fresh market', c: 'C: Cookbook index' };
+  const f = (cls, page, dark, cap) => `<figure><figcaption>${cap}</figcaption><div class="frame ${cls}"><iframe src="${page}.html?d=${d}${dark ? '&dark' : ''}"></iframe></div></figure>`;
+  document.write(`<h1>${names[d]}</h1>
+  <div class="row">${f('desk','home',0,'Home, desktop, light')}${f('desk','recipe',1,'Recipe, desktop, dark')}</div>
+  <div class="row">${f('phone','home',0,'Home, phone, light')}${f('phone','recipe',0,'Recipe, phone, light')}${f('phone','home',1,'Home, phone, dark')}${f('phone','recipe',1,'Recipe, phone, dark')}</div>`);
+</script>
+</body></html>

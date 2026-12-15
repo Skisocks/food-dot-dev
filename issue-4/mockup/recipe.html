@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chilli Con Carne | Skisocks Recipe Database</title>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.write('<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="' + (q.get('d') || 'a') + '.css">');
+  if (q.has('dark')) document.documentElement.classList.add('dark');
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="logo">Skisocks <span>Recipes</span></a>
+    <nav class="nav"><a href="#">Home</a><a href="#" class="active">Recipes</a><a href="#">Categories</a></nav>
+  </div>
+</header>
+<main class="wrap narrow recipe">
+  <header class="recipe-head">
+    <p class="eyebrow"><a href="#">Dinner</a> · <a href="#">Tex-Mex</a></p>
+    <h1 class="recipe-title">Chilli Con Carne</h1>
+    <dl class="facts">
+      <div><dt>Prep</dt><dd>15 min</dd></div>
+      <div><dt>Cook</dt><dd>30 min</dd></div>
+      <div><dt>Serves</dt><dd>4</dd></div>
+      <div><dt>Difficulty</dt><dd>Medium</dd></div>
+    </dl>
+    <p class="source">Adapted from <a href="#">recipetineats - Chili Con Carne</a></p>
+  </header>
+
+  <label class="wake"><input type="checkbox" checked><span class="slider"></span>Keep screen on</label>
+
+  <section class="block">
+    <div class="block-head"><h2>Ingredients</h2><button class="ghost"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy list</button></div>
+    <table class="ingredients">
+      <tbody>
+        <tr><td>1 tbsp</td><td>olive oil</td></tr>
+        <tr><td>1</td><td>onion, diced</td></tr>
+        <tr><td>3</td><td>garlic cloves, minced</td></tr>
+        <tr><td>1</td><td>red bell pepper, diced</td></tr>
+        <tr><td>500g</td><td>ground beef</td></tr>
+        <tr><td>2 cans (400g)</td><td>diced tomatoes</td></tr>
+        <tr><td>1 can (400g)</td><td>kidney beans, drained and rinsed</td></tr>
+        <tr><td>3 tbsp</td><td>tomato paste</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block content">
+    <h2>Instructions</h2>
+    <ol>
+      <li>Heat olive oil in a large pot over medium heat. Add diced onion and cook until translucent, about 5 minutes.</li>
+      <li>Add minced garlic and diced red bell pepper. Cook for another 2-3 minutes until fragrant.</li>
+      <li>Add ground beef to the pot. Cook until browned, breaking it up with a spoon.</li>
+      <li>Stir in diced tomatoes, kidney beans, and tomato paste. Mix well to combine.</li>
+      <li>Season with salt, pepper, and your choice of chili powder or spices.</li>
+      <li>Bring the mixture to a boil, then reduce heat to low. Cover and simmer for 20-30 minutes, stirring occasionally.</li>
+    </ol>
+    <h2>Notes</h2>
+    <p>Some notes go here.</p>
+  </section>
+
+  <footer class="recipe-foot">Published 11 January 2026 · Last updated 15 December 2026 · <a href="#">Revision history</a></footer>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Skisocks</span><a href="#">Source on GitHub</a></div></footer>
+</body>
+</html>

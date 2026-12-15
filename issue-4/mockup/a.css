@@ -1,0 +1,20 @@
+/* A: Warm editorial. Fraunces headings, off-white paper, terracotta + olive. */
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --font-head: "Fraunces", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bg: #faf6f0; --surface: #ffffff; --text: #2b2622; --heading: #2b2622; --muted: #75695e; --line: #e8dfd3;
+  --accent: #b5532f; --accent-ink: #fff; --accent-soft: #f6e3d9; --olive: #6b7a3a;
+  --radius: 6px; --head-weight: 600;
+}
+:root.dark {
+  --bg: #1c1917; --surface: #25201c; --text: #ece6dd; --heading: #f6f0e7; --muted: #a89c8f; --line: #3a322c;
+  --accent: #e3825c; --accent-ink: #1c1917; --accent-soft: #3d2a21; --olive: #a9b86d;
+}
+.hero { border-bottom: 1px solid var(--line); }
+.hero-title { font-weight: 500; font-variation-settings: "SOFT" 100, "opsz" 144; }
+.hero-title::after { content: ""; display: block; width: 64px; height: 4px; background: var(--olive); margin-top: 24px; }
+.card-cat { color: var(--olive); }
+.card-title { font-weight: 600; }
+.recipe-title { font-weight: 500; }
+.content li::before { border-radius: 4px; }
