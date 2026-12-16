@@ -1,42 +1,19 @@
-<article class="recipe-card">
-  {{ if .Params.featured_image }}
-  <div class="recipe-card-image">
-    <a href="{{ .Permalink }}">
-      <img src="{{ .Params.featured_image }}" alt="{{ .Title }}">
-    </a>
-  </div>
-  {{ else }}
-  <div class="recipe-card-image recipe-card-placeholder">
-    <a href="{{ .Permalink }}">
-      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-        <path d="M2 17l10 5 10-5"></path>
-        <path d="M2 12l10 5 10-5"></path>
-      </svg>
-    </a>
-  </div>
+{{/* Expects dict "page" (recipe page) and "n" (position in the list, 1-based). */}}
+{{ $p := .page }}
+<a href="{{ $p.RelPermalink }}" class="card{{ if $p.Params.featured_image }} has-image{{ end }}">
+  <span class="card-n" aria-hidden="true">{{ printf "%02d" .n }}</span>
+  <h3 class="card-title">{{ $p.Title }}</h3>
+  {{ with $p.Params.categories }}
+  <span class="card-cat">{{ delimit (first 2 .) " · " }}</span>
   {{ end }}
-
-  <div class="recipe-card-content">
-    <h3 class="recipe-card-title">
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </h3>
-
-    <div class="recipe-card-meta">
-      {{ with .Params.prepTime }}
-      <span class="meta-badge">⏱️ {{ . }}</span>
-      {{ end }}
-      {{ with .Params.difficulty }}
-      <span class="meta-badge difficulty-{{ lower . }}">{{ . }}</span>
-      {{ end }}
-    </div>
-
-    {{ with .Params.categories }}
-    <div class="recipe-card-categories">
-      {{ range first 2 . }}
-      <span class="category-badge">{{ . }}</span>
-      {{ end }}
-    </div>
-    {{ end }}
-  </div>
-</article>
+  {{ if or $p.Params.prepTime $p.Params.difficulty }}
+  <p class="card-meta">
+    {{ with $p.Params.prepTime }}{{ partial "icon-clock.html" }}{{ . }}{{ end }}
+    {{ if and $p.Params.prepTime $p.Params.difficulty }}<span class="dot" aria-hidden="true">·</span>{{ end }}
+    {{ with $p.Params.difficulty }}{{ . }}{{ end }}
+  </p>
+  {{ end }}
+  {{ with $p.Params.featured_image }}
+  <img class="card-img" src="{{ . }}" alt="" loading="lazy">
+  {{ end }}
+</a>

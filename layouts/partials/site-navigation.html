@@ -1,24 +1,19 @@
-<nav class="custom-nav" role="navigation">
-  <div class="nav-container">
-    <a href="{{ .Site.Home.RelPermalink }}" class="site-logo">
-      {{ with .Site.Params.site_logo }}
-        <img src="{{ urls.RelURL . }}" alt="{{ $.Site.Title }}" />
-      {{ else }}
-        {{ .Site.Title }}
-      {{ end }}
-    </a>
-    <div class="nav-menu">
-      {{ if .Site.Menus.main }}
-        <ul class="nav-links">
-          {{ range .Site.Menus.main }}
-          <li>
-            <a href="{{ .URL }}" title="{{ .Name }}">
-              {{ .Name }}
-            </a>
-          </li>
-          {{ end }}
-        </ul>
-      {{ end }}
-    </div>
-  </div>
-</nav>
+<div class="wrap header-inner">
+  <a href="{{ .Site.Home.RelPermalink }}" class="logo">
+    {{ with .Site.Params.site_logo }}
+      <img src="{{ urls.RelURL . }}" alt="{{ $.Site.Title }}" />
+    {{ else }}
+      {{ $words := strings.Split .Site.Title " " }}
+      {{ index $words 0 }} <span>{{ delimit (after 1 $words) " " }}</span>
+    {{ end }}
+  </a>
+  {{ with .Site.Menus.main }}
+  <nav class="nav" aria-label="Main">
+    {{ $here := $.RelPermalink }}
+    {{ range . }}
+      {{ $active := or (eq $here .URL) (and (ne .URL "/") (strings.HasPrefix $here .URL)) }}
+      <a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</div>

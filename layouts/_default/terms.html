@@ -1,23 +1,18 @@
 {{ define "main" }}
-<div class="recipes-list-page">
-  <header class="page-header">
-    <h1>{{ .Title }}</h1>
-    <p class="page-description">Browse all {{ lower .Title }}</p>
+<div class="wrap section">
+  <header class="page-head">
+    <p class="eyebrow">Browse all {{ lower .Title }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
   </header>
 
-  <div class="categories-grid">
+  {{ if .Pages }}
+  <div class="cats">
     {{ range .Pages }}
-    <a href="{{ .Permalink }}" class="category-card">
-      <h3>{{ .Title }}</h3>
-      <span class="count">{{ .Pages | len }} {{ if eq (.Pages | len) 1 }}recipe{{ else }}recipes{{ end }}</span>
-    </a>
+    <a href="{{ .RelPermalink }}" class="cat">{{ .Title }} <span>{{ len .Pages }}</span></a>
     {{ end }}
   </div>
-
-  {{ if eq (len .Pages) 0 }}
-  <div class="no-recipes">
-    <p>No {{ lower .Title }} yet.</p>
-  </div>
+  {{ else }}
+  <p class="empty">No {{ lower .Title }} yet.</p>
   {{ end }}
 </div>
 {{ end }}
