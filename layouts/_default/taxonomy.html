@@ -1,20 +1,18 @@
 {{ define "main" }}
-<div class="recipes-list-page">
-  <header class="page-header">
-    <h1>{{ .Title }}</h1>
-    <p class="page-description">{{ .Pages | len }} {{ if eq (.Pages | len) 1 }}recipe{{ else }}recipes{{ end }}</p>
+<div class="wrap section">
+  <header class="page-head">
+    <p class="eyebrow">{{ with .Data.Singular }}{{ . | strings.FirstUpper }} · {{ end }}{{ len .Pages }} {{ if eq (len .Pages) 1 }}recipe{{ else }}recipes{{ end }}</p>
+    <h1 class="page-title">{{ .Title }}</h1>
   </header>
 
-  <div class="recipes-grid">
-    {{ range .Pages }}
-    {{ partial "recipe-card.html" . }}
+  {{ if .Pages }}
+  <div class="cards">
+    {{ range $i, $p := .Pages }}
+    {{ partial "recipe-card.html" (dict "page" $p "n" (add $i 1)) }}
     {{ end }}
   </div>
-
-  {{ if eq (len .Pages) 0 }}
-  <div class="no-recipes">
-    <p>No recipes found.</p>
-  </div>
+  {{ else }}
+  <p class="empty">No recipes found.</p>
   {{ end }}
 </div>
 {{ end }}

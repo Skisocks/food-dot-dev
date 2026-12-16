@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
+  <link rel="preload" href="{{ "fonts/newsreader-italic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $style := resources.Get "css/style.css" }}
   {{ if $style }}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}">
